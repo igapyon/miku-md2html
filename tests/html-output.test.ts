@@ -57,7 +57,44 @@ function articleSource(html: string): string {
   return /<article>([\s\S]*?)<\/article>/.exec(html)![1]!;
 }
 
+it('preserves source front matter only on request and keeps it inside the head comment', async () => {
+  const markdown = '---\ntitle: Example\ncustom: "<!-- --> --!> &"\n---\n# Body';
+  const marker = '<!-- Markdown front matter (entities escaped)';
+  expect((await convert(markdown)).html).not.toContain(marker);
+  expect((await convert('# Body', { preserveFrontMatter: true })).html).not.toContain(marker);
+  const { html } = await convert(markdown, { preserveFrontMatter: true });
+  expect(html).toContain(
+    `</title>\n${marker}\n---\ntitle: Example\ncustom: "&lt;!-- --&gt; --!&gt; &amp;"\n---\n-->\n<style>`,
+  );
+  expect(articleSource(html)).not.toContain('custom:');
+});
+
 describe('table of contents placement', () => {
+  it.each([
+    ['backticks', ['```markdown', '### Code example', '```']],
+    ['tildes', ['~~~markdown', '### Code example', '~~~']],
+    ['long backticks', ['````markdown', '```', '### Code example', '```', '````']],
+    ['long tildes', ['~~~~markdown', '~~~', '### Code example', '~~~', '~~~~']],
+    ['indented fence', ['   ```', '   ### Code example', '   ```']],
+    ['blockquote', ['> ```', '> ### Code example', '> ```']],
+    ['list item', ['- ~~~', '  ### Code example', '  ~~~']],
+    ['after an HTML block', ['<div>', '', '```', '### Code example', '```', '', '</div>']],
+  ])('excludes code headings from the TOC for %s', async (_name, fence) => {
+    const codeHeadings = Array.from({ length: 6 }, (_, index) => `${'#'.repeat(index + 1)} Code example`);
+    const code = fence.flatMap((line) => {
+      const prefix = /^(.*)### Code example$/.exec(line)?.[1];
+      return prefix === undefined ? [line] : codeHeadings.map((heading) => prefix + heading);
+    });
+    const markdown = ['# Title', '', ...code, '', '### Real section'].join('\n');
+    const result = await convert(markdown);
+    const { article, tocs } = layout(result.html);
+    expect(tocs).toHaveLength(1);
+    expect(elements(elements(tocs[0]!)[1]!).map(textContent)).toEqual(['Title', 'Real section']);
+    expect(findElements(article, 'h3').map(textContent)).toEqual(['Real section']);
+    expect(findElements(article, 'pre').map(textContent).join('\n').split('\n')).toEqual(expect.arrayContaining(codeHeadings));
+    expect(result.stats.headingCount).toBe(2);
+  });
+
   it('places the TOC immediately after the leading H1 and keeps headings and links in source order', async () => {
     const result = await convert('# 設計\n\nIntro\n\n## Same\n\n## Same\n\n[Jump](#設計)');
     const { main, article, tocs } = layout(result.html);

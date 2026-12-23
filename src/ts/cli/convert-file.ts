@@ -161,6 +161,8 @@ export async function runFileConversion(
         ...(options.title ? { title: options.title } : {}),
         ...(options.lang ? { lang: options.lang } : {}),
         toc: !options.noToc,
+        ...(options.preserveFrontMatter ? { preserveFrontMatter: true } : {}),
+        ...(options.tocDepth !== undefined ? { tocDepth: options.tocDepth } : {}),
         maxOutputBytes,
         imageMode: options.imageMode,
       },
