@@ -30,6 +30,7 @@ export function renderDocument(
   metadata: { title: string; lang: string; description?: string },
   toc: string,
   imageMode: ImageMode,
+  sourceFrontMatter?: string,
 ): string {
   const firstIndex = article.children.findIndex((node) => !isFormattingWhitespace(node));
   const first = article.children[firstIndex];
@@ -43,6 +44,9 @@ export function renderDocument(
   const imagePolicy = imageMode === 'reference' ? "img-src data: file: 'self'" : 'img-src data:';
   const csp = `default-src 'none'; ${imagePolicy}; style-src 'unsafe-inline'; script-src 'sha256-${scriptHash}'; connect-src 'none'; font-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'`;
   const description = metadata.description ? `\n<meta name="description" content="${escapeHtml(metadata.description)}">` : '';
-  const html = `<!doctype html>\n<html lang="${escapeHtml(metadata.lang)}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta http-equiv="Content-Security-Policy" content="${escapeHtml(csp)}">${description}\n<title>${escapeHtml(metadata.title)}</title>\n<style>\n${css}\n</style>\n</head>\n<body>\n<main>\n${toc && !tocAfterH1 ? `${toc}\n` : ''}<article>${articleHtml}</article>\n</main>\n<script>${script}</script>\n</body>\n</html>\n`;
+  // Protect the comment from nested openers and closing sequences.
+  const frontMatterComment = sourceFrontMatter === undefined ? '' :
+    `\n<!-- Markdown front matter (entities escaped)\n${sourceFrontMatter.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')}\n-->`;
+  const html = `<!doctype html>\n<html lang="${escapeHtml(metadata.lang)}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta http-equiv="Content-Security-Policy" content="${escapeHtml(csp)}">${description}\n<title>${escapeHtml(metadata.title)}</title>${frontMatterComment}\n<style>\n${css}\n</style>\n</head>\n<body>\n<main>\n${toc && !tocAfterH1 ? `${toc}\n` : ''}<article>${articleHtml}</article>\n</main>\n<script>${script}</script>\n</body>\n</html>\n`;
   return html;
 }

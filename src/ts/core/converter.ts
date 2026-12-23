@@ -18,7 +18,7 @@ import { articleSanitizeSchema, rehypeSanitize, sanitizeArticleTree } from './ar
 const MiB = 1_048_576;
 const defaultMaxOutputBytes = 100 * MiB;
 const warningOutputBytes = 20 * MiB;
-type InternalOptions = Required<Pick<ConvertOptions, 'toc' | 'maxOutputBytes' | 'imageMode'>> & Pick<ConvertOptions, 'title' | 'lang'>;
+type InternalOptions = Required<Pick<ConvertOptions, 'toc' | 'preserveFrontMatter' | 'tocDepth' | 'maxOutputBytes' | 'imageMode'>> & Pick<ConvertOptions, 'title' | 'lang'>;
 
 function baseStats() {
   return { headingCount: 0, imageOccurrences: 0, uniqueAssets: 0, uniqueSourceAssetBytes: 0, embeddedPayloadBytes: 0, embeddedImageOccurrences: 0, referencedImageOccurrences: 0, omittedImageOccurrences: 0 };
@@ -59,6 +59,15 @@ function validateRequest(request: ConvertRequest, diagnostics: Diagnostic[]): In
     addDiagnostic(diagnostics, 'error', 'E_OPTIONS', 'toc must be a boolean.');
     return undefined;
   }
+  if (options.preserveFrontMatter !== undefined && typeof options.preserveFrontMatter !== 'boolean') {
+    addDiagnostic(diagnostics, 'error', 'E_OPTIONS', 'preserveFrontMatter must be a boolean.');
+    return undefined;
+  }
+  const tocDepth = options.tocDepth === undefined ? 6 : options.tocDepth;
+  if (!Number.isInteger(tocDepth) || tocDepth < 1 || tocDepth > 6) {
+    addDiagnostic(diagnostics, 'error', 'E_OPTIONS', 'tocDepth must be an integer from 1 through 6.');
+    return undefined;
+  }
   const imageMode: ImageMode = options.imageMode === undefined ? 'reference' : options.imageMode;
   if (imageMode !== 'reference' && imageMode !== 'embed') {
     addDiagnostic(diagnostics, 'error', 'E_OPTIONS', 'imageMode must be reference or embed.');
@@ -73,6 +82,8 @@ function validateRequest(request: ConvertRequest, diagnostics: Diagnostic[]): In
     ...(options.title !== undefined ? { title: options.title.trim() } : {}),
     ...(options.lang !== undefined ? { lang: options.lang.trim() } : {}),
     toc: options.toc ?? true,
+    tocDepth,
+    preserveFrontMatter: options.preserveFrontMatter ?? false,
     maxOutputBytes,
     imageMode,
   };
@@ -122,7 +133,7 @@ export async function convertMarkdownToHtml(request: ConvertRequest): Promise<Co
   metadata.title = options.title ?? frontMatter.title ?? (firstH1 || fileTitle || 'Untitled');
   if (!metadata.title.trim()) metadata.title = 'Untitled';
   const tocTitle = metadata.lang.toLowerCase().startsWith('ja') ? '目次' : 'Contents';
-  const toc = options.toc ? renderToc(headings, tocTitle) : '';
+  const toc = options.toc ? renderToc(headings.filter((heading) => heading.level <= options.tocDepth), tocTitle) : '';
 
   const safeTree = await unified().use(rehypeSanitize, articleSanitizeSchema).run(tree) as Root;
   tree.children = safeTree.children;
@@ -134,7 +145,10 @@ export async function convertMarkdownToHtml(request: ConvertRequest): Promise<Co
 
   applySyntaxHighlighting(tree, codeBlockSources, diagnostics, frontMatter.lineOffset);
 
-  const skeleton = renderDocument(tree, metadata, toc, options.imageMode);
+  const sourceFrontMatter = options.preserveFrontMatter && frontMatter.lineOffset > 0
+    ? markdown.slice(0, frontMatter.bodyStartOffset).trimEnd()
+    : undefined;
+  const skeleton = renderDocument(tree, metadata, toc, options.imageMode, sourceFrontMatter);
   const estimatedBytes = Buffer.byteLength(skeleton, 'utf8') + images.pendingSizeDelta();
   if (estimatedBytes > options.maxOutputBytes) {
     addDiagnostic(diagnostics, 'error', 'E_OUTPUT_TOO_LARGE', 'Estimated HTML exceeds the configured output limit.', undefined, { estimatedBytes, maxOutputBytes: options.maxOutputBytes });
@@ -146,7 +160,7 @@ export async function convertMarkdownToHtml(request: ConvertRequest): Promise<Co
     return resultFailure(metadata, diagnostics, { ...stats, ...images.snapshotStats() });
   }
 
-  const html = renderDocument(tree, metadata, toc, options.imageMode);
+  const html = renderDocument(tree, metadata, toc, options.imageMode, sourceFrontMatter);
   const htmlBytes = Buffer.byteLength(html, 'utf8');
   if (htmlBytes > options.maxOutputBytes) {
     addDiagnostic(diagnostics, 'error', 'E_OUTPUT_TOO_LARGE', 'Generated HTML exceeds the configured output limit.', undefined, { htmlBytes, maxOutputBytes: options.maxOutputBytes });

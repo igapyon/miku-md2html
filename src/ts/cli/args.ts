@@ -16,6 +16,8 @@ export type CliOptions = {
   assetRoot?: string;
   imageMode: 'reference' | 'embed';
   noToc: boolean;
+  tocDepth?: number;
+  preserveFrontMatter?: boolean;
   maxOutputMib: number;
   reportJson?: string;
   force: boolean;
@@ -23,8 +25,8 @@ export type CliOptions = {
 
 export type ParsedCli = { mode: 'convert'; options: CliOptions } | { mode: 'help' } | { mode: 'version' };
 
-const valueOptions = new Set(['--out', '--title', '--lang', '--asset-root', '--image-mode', '--max-output-mib', '--report-json']);
-const booleanOptions = new Set(['--no-toc', '--force']);
+const valueOptions = new Set(['--out', '--title', '--lang', '--asset-root', '--image-mode', '--max-output-mib', '--report-json', '--toc-depth']);
+const booleanOptions = new Set(['--no-toc', '--force', '--preserve-front-matter']);
 
 export const helpText = `${productName} ${version}
 
@@ -42,6 +44,8 @@ Options:
   --asset-root <directory> Allow local image files under this directory.
   --image-mode <mode>      reference (default) or embed local raster images.
   --no-toc                 Omit the generated table of contents.
+  --preserve-front-matter  Include source YAML in an HTML head comment.
+  --toc-depth <n>           Include headings through level n (1–6, default: 6).
   --max-output-mib <n>     HTML size limit from 1 through 1024 MiB (default: 100).
   --report-json <file>     Write a versioned JSON result report.
   --force                  Replace existing regular output/report files.
@@ -109,6 +113,8 @@ export function parseArgs(argv: string[]): ParsedCli {
   if (lang !== undefined && !isValidLanguageTag(lang.trim())) throw new CliUsageError('--lang must be an ASCII language tag such as ja or en-US.');
   const imageMode = values.get('--image-mode') ?? 'reference';
   if (imageMode !== 'reference' && imageMode !== 'embed') throw new CliUsageError('--image-mode must be reference or embed.');
+  const tocDepthText = values.get('--toc-depth');
+  if (tocDepthText !== undefined && !/^[1-6]$/.test(tocDepthText)) throw new CliUsageError('--toc-depth must be an integer from 1 through 6.');
   const maxText = values.get('--max-output-mib') ?? '100';
   if (!/^\d+$/.test(maxText)) throw new CliUsageError('--max-output-mib must be an integer from 1 through 1024.');
   const maxOutputMib = Number(maxText);
@@ -123,6 +129,8 @@ export function parseArgs(argv: string[]): ParsedCli {
       ...(values.has('--asset-root') ? { assetRoot: values.get('--asset-root')! } : {}),
       imageMode,
       noToc: flags.has('--no-toc'),
+      ...(flags.has('--preserve-front-matter') ? { preserveFrontMatter: true } : {}),
+      ...(tocDepthText !== undefined ? { tocDepth: Number(tocDepthText) } : {}),
       maxOutputMib,
       ...(values.has('--report-json') ? { reportJson: values.get('--report-json')! } : {}),
       force: flags.has('--force'),

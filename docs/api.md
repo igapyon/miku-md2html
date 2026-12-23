@@ -12,6 +12,8 @@ type ConvertRequest = {
     title?: string;
     lang?: string;
     toc?: boolean;
+    tocDepth?: number; // 1–6, default 6
+    preserveFrontMatter?: boolean; // Include source YAML in an HTML head comment
     maxOutputBytes?: number; // default 104857600; range 1..1073741824
     imageMode?: ImageMode; // default 'reference'
   };

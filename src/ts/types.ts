@@ -61,6 +61,8 @@ export type ConvertOptions = {
   title?: string;
   lang?: string;
   toc?: boolean;
+  tocDepth?: number;
+  preserveFrontMatter?: boolean;
   maxOutputBytes?: number;
   imageMode?: ImageMode;
 };
