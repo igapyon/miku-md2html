@@ -18,7 +18,7 @@ import { articleSanitizeSchema, rehypeSanitize, sanitizeArticleTree } from './ar
 const MiB = 1_048_576;
 const defaultMaxOutputBytes = 100 * MiB;
 const warningOutputBytes = 20 * MiB;
-type InternalOptions = Required<Pick<ConvertOptions, 'toc' | 'preserveFrontMatter' | 'tocDepth' | 'maxOutputBytes' | 'imageMode'>> & Pick<ConvertOptions, 'title' | 'lang'>;
+type InternalOptions = Required<Pick<ConvertOptions, 'toc' | 'preserveFrontMatter' | 'tocDepth' | 'maxOutputBytes' | 'imageMode' | 'theme'>> & Pick<ConvertOptions, 'title' | 'lang'>;
 
 function baseStats() {
   return { headingCount: 0, imageOccurrences: 0, uniqueAssets: 0, uniqueSourceAssetBytes: 0, embeddedPayloadBytes: 0, embeddedImageOccurrences: 0, referencedImageOccurrences: 0, omittedImageOccurrences: 0 };
@@ -68,6 +68,10 @@ function validateRequest(request: ConvertRequest, diagnostics: Diagnostic[]): In
     addDiagnostic(diagnostics, 'error', 'E_OPTIONS', 'tocDepth must be an integer from 1 through 6.');
     return undefined;
   }
+  const theme = options.theme === undefined ? 'default' : options.theme;
+  if (theme !== 'default' && theme !== 'ember' && theme !== 'harbor') {
+    addDiagnostic(diagnostics, 'error', 'E_OPTIONS', 'theme must be default, ember, or harbor.');
+  }
   const imageMode: ImageMode = options.imageMode === undefined ? 'reference' : options.imageMode;
   if (imageMode !== 'reference' && imageMode !== 'embed') {
     addDiagnostic(diagnostics, 'error', 'E_OPTIONS', 'imageMode must be reference or embed.');
@@ -86,6 +90,7 @@ function validateRequest(request: ConvertRequest, diagnostics: Diagnostic[]): In
     preserveFrontMatter: options.preserveFrontMatter ?? false,
     maxOutputBytes,
     imageMode,
+    theme,
   };
 }
 
@@ -148,7 +153,7 @@ export async function convertMarkdownToHtml(request: ConvertRequest): Promise<Co
   const sourceFrontMatter = options.preserveFrontMatter && frontMatter.lineOffset > 0
     ? markdown.slice(0, frontMatter.bodyStartOffset).trimEnd()
     : undefined;
-  const skeleton = renderDocument(tree, metadata, toc, options.imageMode, sourceFrontMatter);
+  const skeleton = renderDocument(tree, metadata, toc, options.imageMode, options.theme, sourceFrontMatter);
   const estimatedBytes = Buffer.byteLength(skeleton, 'utf8') + images.pendingSizeDelta();
   if (estimatedBytes > options.maxOutputBytes) {
     addDiagnostic(diagnostics, 'error', 'E_OUTPUT_TOO_LARGE', 'Estimated HTML exceeds the configured output limit.', undefined, { estimatedBytes, maxOutputBytes: options.maxOutputBytes });
@@ -160,7 +165,7 @@ export async function convertMarkdownToHtml(request: ConvertRequest): Promise<Co
     return resultFailure(metadata, diagnostics, { ...stats, ...images.snapshotStats() });
   }
 
-  const html = renderDocument(tree, metadata, toc, options.imageMode, sourceFrontMatter);
+  const html = renderDocument(tree, metadata, toc, options.imageMode, options.theme, sourceFrontMatter);
   const htmlBytes = Buffer.byteLength(html, 'utf8');
   if (htmlBytes > options.maxOutputBytes) {
     addDiagnostic(diagnostics, 'error', 'E_OUTPUT_TOO_LARGE', 'Generated HTML exceeds the configured output limit.', undefined, { htmlBytes, maxOutputBytes: options.maxOutputBytes });

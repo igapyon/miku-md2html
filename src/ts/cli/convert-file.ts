@@ -165,6 +165,7 @@ export async function runFileConversion(
         ...(options.tocDepth !== undefined ? { tocDepth: options.tocDepth } : {}),
         maxOutputBytes,
         imageMode: options.imageMode,
+        theme: options.theme,
       },
     });
     diagnostics.push(...result.diagnostics);

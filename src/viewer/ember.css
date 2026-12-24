@@ -61,6 +61,3 @@
     --ember-link: #9ac1e6;
   }
 }
-@media print {
-  .miku-md2html-theme-picker { display: none; }
-}

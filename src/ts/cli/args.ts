@@ -15,6 +15,7 @@ export type CliOptions = {
   lang?: string;
   assetRoot?: string;
   imageMode: 'reference' | 'embed';
+  theme: 'default' | 'ember' | 'harbor';
   noToc: boolean;
   tocDepth?: number;
   preserveFrontMatter?: boolean;
@@ -25,7 +26,7 @@ export type CliOptions = {
 
 export type ParsedCli = { mode: 'convert'; options: CliOptions } | { mode: 'help' } | { mode: 'version' };
 
-const valueOptions = new Set(['--out', '--title', '--lang', '--asset-root', '--image-mode', '--max-output-mib', '--report-json', '--toc-depth']);
+const valueOptions = new Set(['--out', '--title', '--lang', '--asset-root', '--image-mode', '--theme', '--max-output-mib', '--report-json', '--toc-depth']);
 const booleanOptions = new Set(['--no-toc', '--force', '--preserve-front-matter']);
 
 export const helpText = `${productName} ${version}
@@ -72,6 +73,7 @@ Options:
   --lang <tag>             Set the document language (default: ja).
   --asset-root <directory> Allow local image files under this directory.
   --image-mode <mode>      reference (default) or embed local raster images.
+  --theme <name>           default, ember, or harbor (default: default).
   --no-toc                 Omit the generated table of contents.
   --preserve-front-matter  Include source YAML in an HTML head comment.
   --toc-depth <n>           Include headings through level n (1–6, default: 6).
@@ -80,10 +82,6 @@ Options:
   --force                  Allow replacement of existing regular output/report files.
   --help                   Show this help.
   --version                Show the full package version.
-
-Viewing:
-  Open the generated HTML in a browser with JavaScript enabled. Use the Theme
-  (テーマ) menu at the top to choose Default, Ember, or Harbor.
 
 Examples:
   node miku-md2html-${version}.mjs ./guide.md --out ./out/guide.html
@@ -143,6 +141,8 @@ export function parseArgs(argv: string[]): ParsedCli {
   if (title !== undefined && !title.trim()) throw new CliUsageError('--title must not be blank.');
   const lang = values.get('--lang');
   if (lang !== undefined && !isValidLanguageTag(lang.trim())) throw new CliUsageError('--lang must be an ASCII language tag such as ja or en-US.');
+  const theme = values.get('--theme') ?? 'default';
+  if (theme !== 'default' && theme !== 'ember' && theme !== 'harbor') throw new CliUsageError('--theme must be default, ember, or harbor.');
   const imageMode = values.get('--image-mode') ?? 'reference';
   if (imageMode !== 'reference' && imageMode !== 'embed') throw new CliUsageError('--image-mode must be reference or embed.');
   const tocDepthText = values.get('--toc-depth');
@@ -160,6 +160,7 @@ export function parseArgs(argv: string[]): ParsedCli {
       ...(lang !== undefined ? { lang: lang.trim() } : {}),
       ...(values.has('--asset-root') ? { assetRoot: values.get('--asset-root')! } : {}),
       imageMode,
+      theme,
       noToc: flags.has('--no-toc'),
       ...(flags.has('--preserve-front-matter') ? { preserveFrontMatter: true } : {}),
       ...(tocDepthText !== undefined ? { tocDepth: Number(tocDepthText) } : {}),
