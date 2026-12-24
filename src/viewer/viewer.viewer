@@ -10,6 +10,7 @@
   const select = document.createElement('select');
   select.add(new Option('Default', 'default'));
   select.add(new Option('Ember', 'ember'));
+  select.add(new Option('Harbor', 'harbor'));
   select.addEventListener('change', () => {
     document.documentElement.dataset.mikuTheme = select.value;
   });

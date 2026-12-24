@@ -5,7 +5,7 @@
 ## Use
 
 ```sh
-node miku-md2html-0.7.0.mjs ./guide.md --out ./out/guide.html
+node miku-md2html-0.7.1.mjs ./guide.md --out ./out/guide.html
 ```
 
 When a GitHub Release for the exact `v<package version>` tag is published, the [release workflow](.github/workflows/release-cli-runtime-bundles.yml) builds and attaches the versioned CLI, import runtime, and source archive. Until a release is published, install dependencies and run the source-tree CLI:
@@ -24,7 +24,7 @@ The CLI creates missing output directories. It refuses existing destinations unl
 Use `--asset-root` to allow images outside the Markdown file's directory. Relative image paths are still resolved from the Markdown file's directory:
 
 ```sh
-node miku-md2html-0.7.0.mjs ./docs/guide.md --out ./out/guide.html --asset-root ./
+node miku-md2html-0.7.1.mjs ./docs/guide.md --out ./out/guide.html --asset-root ./
 ```
 
 Image URLs in the HTML are relative to the output file and point to the original image files. Keep those files at the same relative paths when moving or sharing the HTML. The converter does not copy or rewrite image files.

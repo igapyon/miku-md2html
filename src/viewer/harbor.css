@@ -1,0 +1,41 @@
+@media screen {
+  :root[data-miku-theme="harbor"] {
+    color-scheme: light;
+    --page: #ffffff;
+    --text: #1a1a1c;
+    --muted: #4f4f55;
+    --surface: #edf4ff;
+    --surface-high: #e7f0ff;
+    --outline: #a7c4e9;
+    --outline-strong: #62626b;
+    --primary: #0031a8;
+    --on-primary: #ffffff;
+    --primary-container: #e8edff;
+    --on-primary-container: #00306f;
+    --focus: #b34c00;
+    --syntax-keyword: #0031a8;
+    --syntax-string: #27643b;
+    --syntax-number: #8b4d08;
+    --syntax-name: #563e91;
+    --syntax-comment: #55555e;
+    --syntax-addition: #27643b;
+    --syntax-addition-bg: #e6f2e8;
+    --syntax-deletion: #a51d2d;
+    --syntax-deletion-bg: #fae8e8;
+  }
+  [data-miku-theme="harbor"] body { font-family: 'Noto Sans JP', system-ui, sans-serif; line-height: 1.8; }
+  [data-miku-theme="harbor"] h1 { font-size: 2.15rem; font-weight: 700; letter-spacing: 0; }
+  [data-miku-theme="harbor"] h2 { font-size: 1.55rem; font-weight: 700; letter-spacing: 0; border-bottom: 2px solid #4c87cf; }
+  [data-miku-theme="harbor"] h1,
+  [data-miku-theme="harbor"] h2,
+  [data-miku-theme="harbor"] h3 { color: #123a82; }
+  [data-miku-theme="harbor"] h3 { font-weight: 700; }
+  [data-miku-theme="harbor"] a { color: #0017c1; text-decoration: underline; }
+  [data-miku-theme="harbor"] a:visited { color: #6b2f91; }
+  [data-miku-theme="harbor"] :is(a, summary, button):focus-visible { outline: 3px solid #ffbf47; outline-offset: 2px; }
+  [data-miku-theme="harbor"] .miku-md2html-toc { border-radius: 0; background: #edf4ff; border: 1px solid #a7c4e9; border-inline-start: 4px solid #326fc1; }
+  [data-miku-theme="harbor"] .miku-md2html-toc summary { color: var(--text); }
+  [data-miku-theme="harbor"] blockquote { border-radius: 0; background: #f1f6ff; border-color: #4382cf; }
+  [data-miku-theme="harbor"] table { border-radius: 0; }
+  [data-miku-theme="harbor"] th { background: #dbeaff; color: #173b70; }
+}

@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const generatedDir = path.join(root, 'src/ts/generated');
 await mkdir(generatedDir, { recursive: true });
-const cssParts = await Promise.all(['default.css', 'base.css', 'ember.css'].map((name) =>
+const cssParts = await Promise.all(['default.css', 'base.css', 'ember.css', 'harbor.css'].map((name) =>
   readFile(path.join(root, 'src/viewer', name), 'utf8')));
 const css = cssParts.map((part) => part.trimEnd()).join('\n\n');
 const viewer = (await readFile(path.join(root, 'src/viewer/viewer.viewer'), 'utf8')).trim();
