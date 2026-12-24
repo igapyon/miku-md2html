@@ -37,6 +37,35 @@ Usage:
   node miku-md2html-${version}.mjs --help
   node miku-md2html-${version}.mjs --version
 
+Inputs and images:
+  Provide one regular UTF-8 .md or .markdown file. The HTML size cap also
+  limits the size of the Markdown input.
+  Image paths resolve from the Markdown file's directory. --asset-root changes
+  the directory under which local image files are allowed. Remote images are rejected.
+  By default, raster image URLs are relative to the generated HTML and point
+  to the original files. Use --image-mode embed to include supported local
+  raster images. Supported SVG and data URL images are embedded in either mode.
+
+Files written:
+  --out is required. --report-json writes an optional report. Missing output
+  directories are created. Existing destinations are protected unless --force
+  is given. Symlinks, directories, special files, and collisions with inputs,
+  referenced images, or the other destination are refused even with --force.
+
+Automation:
+  Successful conversion prints one summary line to stdout. Diagnostics go to
+  stderr. HTML and JSON are written to their specified files.
+  Read schemaVersion ("2"), success, exitCode, and diagnostics from the JSON
+  report when available. Warnings alone allow exit 0, and some images may be
+  omitted. If saving the report fails after HTML is saved, exit 1 is returned
+  and the HTML remains. Usage errors may occur before a report is written.
+
+Exit codes:
+  0  Success, possibly with warnings.
+  1  Input, conversion, or file I/O failure.
+  2  Invalid command-line usage.
+  3  Unexpected internal error.
+
 Options:
   --out <file>             Required .html destination.
   --title <text>           Override the document title.
@@ -47,18 +76,21 @@ Options:
   --preserve-front-matter  Include source YAML in an HTML head comment.
   --toc-depth <n>           Include headings through level n (1–6, default: 6).
   --max-output-mib <n>     HTML size limit from 1 through 1024 MiB (default: 100).
-  --report-json <file>     Write a versioned JSON result report.
-  --force                  Replace existing regular output/report files.
+  --report-json <file>     Write a JSON result report to this path.
+  --force                  Allow replacement of existing regular output/report files.
   --help                   Show this help.
   --version                Show the full package version.
 
-The output embeds CSS, viewer JavaScript, SVG, and data URL images. Local raster images stay at their original paths unless --image-mode embed is used. Remote images are rejected.
-Local image file problems produce warnings. Images larger than 5 MiB and HTML larger than 20 MiB produce warnings. The default HTML cap is 100 MiB.
-The Markdown input itself must not exceed the configured HTML cap.
-Success writes a one-line summary to stdout; diagnostics go to stderr. Exit codes: 0 success, 1 conversion/I/O failure, 2 usage error, 3 internal error.
+Viewing:
+  Open the generated HTML in a browser with JavaScript enabled. Use the Theme
+  (テーマ) menu at the top to choose Default, Ember, or Harbor.
 
-Example:
+Examples:
   node miku-md2html-${version}.mjs ./guide.md --out ./out/guide.html
+  node miku-md2html-${version}.mjs ./guide.md --out ./out/embedded.html --image-mode embed --report-json ./out/result.json
+
+Reference:
+  See docs/cli.md in the project source for the full CLI and report contract.
 `;
 
 export function parseArgs(argv: string[]): ParsedCli {
