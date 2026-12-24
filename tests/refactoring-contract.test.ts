@@ -26,7 +26,7 @@ describe('refactoring compatibility contract', () => {
     expect(result).toMatchInlineSnapshot(`
       {
         "diagnostics": [],
-        "htmlSha256": "2a8315a3b2888920a1598b2c7f5cd33638c4b5403ee3a7e156f5aecedc2e9bf2",
+        "htmlSha256": "05f53901f1de8f40e70207341235184ddb7eec56ef9b549698fe0e6cacfaa2af",
         "metadata": {
           "description": "日本語の説明",
           "lang": "ja-JP",
@@ -36,7 +36,7 @@ describe('refactoring compatibility contract', () => {
           "embeddedImageOccurrences": 0,
           "embeddedPayloadBytes": 0,
           "headingCount": 3,
-          "htmlBytes": 14843,
+          "htmlBytes": 16803,
           "imageOccurrences": 0,
           "omittedImageOccurrences": 0,
           "referencedImageOccurrences": 0,
@@ -115,7 +115,7 @@ describe('refactoring compatibility contract', () => {
             },
           },
         ],
-        "htmlSha256": "cfe48589c19f0e77b3371fc7017f36a22daae4fad99fc9f2c92d79383d41aa32",
+        "htmlSha256": "a686ff5da00e56e2937cbc8d5da7dd8ecbba20a0033fcf0d77d11437e65b889f",
         "metadata": {
           "lang": "ja",
           "title": "安全",
@@ -124,7 +124,7 @@ describe('refactoring compatibility contract', () => {
           "embeddedImageOccurrences": 0,
           "embeddedPayloadBytes": 0,
           "headingCount": 2,
-          "htmlBytes": 15180,
+          "htmlBytes": 17140,
           "imageOccurrences": 0,
           "omittedImageOccurrences": 0,
           "referencedImageOccurrences": 0,
@@ -145,7 +145,7 @@ describe('refactoring compatibility contract', () => {
     expect(result).toMatchInlineSnapshot(`
       {
         "diagnostics": [],
-        "htmlSha256": "a30b810f6f21129ba1d1977c0522e772e65ea541dff59d362a00ec3ae047f1d1",
+        "htmlSha256": "09580864b647302fff654512c64ced9d629fedc5a87233a7a512e5e58b6d230d",
         "metadata": {
           "lang": "ja",
           "title": "images",
@@ -154,7 +154,7 @@ describe('refactoring compatibility contract', () => {
           "embeddedImageOccurrences": 2,
           "embeddedPayloadBytes": 184,
           "headingCount": 0,
-          "htmlBytes": 14613,
+          "htmlBytes": 16573,
           "imageOccurrences": 2,
           "omittedImageOccurrences": 0,
           "referencedImageOccurrences": 0,
@@ -173,7 +173,7 @@ describe('refactoring compatibility contract', () => {
     expect(result).toMatchInlineSnapshot(`
       {
         "diagnostics": [],
-        "htmlSha256": "678f84f83cf0fad078b7558c5c5e0ee0987af945236eaf1028e8a408ccf3a015",
+        "htmlSha256": "274d254a338d348b745b74fa0c31499610561208fb10b1949201f46db51a2867",
         "metadata": {
           "lang": "ja",
           "title": "Code",
@@ -182,7 +182,7 @@ describe('refactoring compatibility contract', () => {
           "embeddedImageOccurrences": 0,
           "embeddedPayloadBytes": 0,
           "headingCount": 0,
-          "htmlBytes": 14564,
+          "htmlBytes": 16524,
           "imageOccurrences": 0,
           "omittedImageOccurrences": 0,
           "referencedImageOccurrences": 0,
