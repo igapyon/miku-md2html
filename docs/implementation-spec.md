@@ -380,7 +380,7 @@ src/
   assets/                  reference分類、画像/SVG検証、容量集計
   adapters/node-assets.ts  filesystem resolver
   cli/                     argv、stdout/stderr、file commit、JSON report
-  viewer/                  編集元theme.css / viewer.js / template
+  viewer/                  編集元 CSS（default / base / ember）と viewer script
   generated/               buildで生成するviewer文字列/hash。正本にしない
 scripts/                   build/bundle/smoke用の薄いentrypoint
 tests/                     core、CLI、browser artifactのfixtureと確認
