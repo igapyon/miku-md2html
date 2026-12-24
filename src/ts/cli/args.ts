@@ -15,7 +15,7 @@ export type CliOptions = {
   lang?: string;
   assetRoot?: string;
   imageMode: 'reference' | 'embed';
-  theme: 'default' | 'ember' | 'harbor';
+  theme: 'default' | 'ember' | 'harbor' | 'tint';
   noToc: boolean;
   tocDepth?: number;
   preserveFrontMatter?: boolean;
@@ -73,7 +73,7 @@ Options:
   --lang <tag>             Set the document language (default: ja).
   --asset-root <directory> Allow local image files under this directory.
   --image-mode <mode>      reference (default) or embed local raster images.
-  --theme <name>           default, ember, or harbor (default: default).
+  --theme <name>           default, ember, harbor, or tint (default: default).
   --no-toc                 Omit the generated table of contents.
   --preserve-front-matter  Include source YAML in an HTML head comment.
   --toc-depth <n>           Include headings through level n (1–6, default: 6).
@@ -142,7 +142,7 @@ export function parseArgs(argv: string[]): ParsedCli {
   const lang = values.get('--lang');
   if (lang !== undefined && !isValidLanguageTag(lang.trim())) throw new CliUsageError('--lang must be an ASCII language tag such as ja or en-US.');
   const theme = values.get('--theme') ?? 'default';
-  if (theme !== 'default' && theme !== 'ember' && theme !== 'harbor') throw new CliUsageError('--theme must be default, ember, or harbor.');
+  if (theme !== 'default' && theme !== 'ember' && theme !== 'harbor' && theme !== 'tint') throw new CliUsageError('--theme must be default, ember, harbor, or tint.');
   const imageMode = values.get('--image-mode') ?? 'reference';
   if (imageMode !== 'reference' && imageMode !== 'embed') throw new CliUsageError('--image-mode must be reference or embed.');
   const tocDepthText = values.get('--toc-depth');

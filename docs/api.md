@@ -59,3 +59,5 @@ The resolver receives a once-percent-decoded relative URL path. Expected filesys
 Recognized fenced code blocks are highlighted during conversion without an API option. Language labels, aliases, exclusions, and resource limits are listed in the [README](../README.md#code-block-languages). Unknown or unlabeled code remains plain. Highlighting warnings are included in `diagnostics`; they do not make the conversion fail. The generated HTML includes its token CSS and does not load a highlighter in the browser.
 
 Diagnostics use 1-based line and UTF-16 code-unit column positions where available. They do not include asset bytes, Base64 payloads, stack traces, or absolute internal asset paths. Stable diagnostic codes and acceptance requirements are documented in the [implementation specification](implementation-spec.md); the [CLI reference](cli.md) lists user-facing policies.
+
+Set `options.theme` to `tint` for blue heading accents, violet quotes, and green completed tasks. The available values are `default`, `ember`, `harbor`, and `tint`.

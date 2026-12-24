@@ -1,0 +1,91 @@
+@media screen {
+  :root[data-miku-theme="tint"] {
+    --page: #ffffff;
+    --text: #1f2328;
+    --muted: #59636e;
+    --outline: #d1d9e0;
+    --outline-strong: #59636e;
+    --surface: #f6f8fa;
+    --surface-high: #eff1f3;
+    --primary: #0969da;
+    --focus: #0969da;
+    --primary-container: #ddf4ff;
+    --on-primary-container: #0550ae;
+    --syntax-keyword: #cf222e;
+    --syntax-string: #0550ae;
+    --syntax-number: #953800;
+    --syntax-name: #8250df;
+    --syntax-comment: #59636e;
+    --syntax-addition: #1a7f37;
+    --syntax-addition-bg: #dafbe1;
+    --syntax-deletion: #a40e26;
+    --syntax-deletion-bg: #ffebe9;
+  }
+  :root[data-miku-theme="tint"] :is(h1, h2) {
+    border-bottom: 1px solid var(--outline);
+    padding-bottom: .32em;
+  }
+  :root[data-miku-theme="tint"] h2::before {
+    content: "";
+    display: inline-block;
+    width: .22em;
+    height: .88em;
+    background: var(--primary);
+    border-radius: 3px;
+    margin-inline-end: .45em;
+    vertical-align: -.02em;
+  }
+  :root[data-miku-theme="tint"] h3 {
+    color: var(--text);
+  }
+  :root[data-miku-theme="tint"] blockquote {
+    background: color-mix(in srgb, var(--syntax-name) 7%, var(--page));
+    border: 0;
+    border-inline-start: 4px solid var(--syntax-name);
+    color: var(--text);
+    padding: .8em 1em;
+    border-radius: 0 6px 6px 0;
+  }
+  :root[data-miku-theme="tint"] :not(pre) > code {
+    background: var(--surface-high);
+    color: var(--syntax-string);
+  }
+  :root[data-miku-theme="tint"] :is(th, pre, .miku-md2html-toc) {
+    background: var(--surface);
+    color: var(--text);
+  }
+  :root[data-miku-theme="tint"] article li li {
+    color: var(--text);
+  }
+  :root[data-miku-theme="tint"] article li:has(> input:checked, > p > input:checked) {
+    color: var(--syntax-addition);
+  }
+  :root[data-miku-theme="tint"] input[type="checkbox"]:checked {
+    accent-color: var(--syntax-addition);
+  }
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root[data-miku-theme="tint"] {
+    --page: #0d1117;
+    --text: #e6edf3;
+    --muted: #9198a1;
+    --outline: #3d444d;
+    --outline-strong: #9198a1;
+    --surface: #151b23;
+    --surface-high: #252c35;
+    --primary: #4493f8;
+    --focus: #4493f8;
+    --primary-container: #172b46;
+    --on-primary-container: #79c0ff;
+    --syntax-keyword: #ff7b72;
+    --syntax-string: #79c0ff;
+    --syntax-number: #ffa657;
+    --syntax-name: #d2a8ff;
+    --syntax-comment: #9198a1;
+    --syntax-addition: #3fb950;
+    --syntax-addition-bg: #132b20;
+    --syntax-deletion: #ff7b72;
+    --syntax-deletion-bg: #382023;
+  }
+}

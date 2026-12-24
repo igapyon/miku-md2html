@@ -290,3 +290,32 @@ describe('structural blank lines', () => {
     expect(under.diagnostics.some((item) => item.code === 'E_OUTPUT_TOO_LARGE')).toBe(true);
   });
 });
+
+describe('theme CSS in generated HTML', () => {
+  const themes = ['default', 'ember', 'harbor', 'tint'] as const;
+  const overrides = ['ember', 'harbor', 'tint'] as const;
+
+  it.each([undefined, ...themes])('includes only the selected override for %s', async (theme) => {
+    const result = await convertMarkdownToHtml({
+      markdown: '# Guide',
+      inputName: 'guide.md',
+      ...(theme === undefined ? {} : { options: { theme } }),
+    });
+
+    expect(result.success).toBe(true);
+    if (!result.success) throw new Error('Conversion failed');
+
+    const document = fromHtml(result.html);
+    const [html] = findElements(document, 'html');
+    expect(html?.properties.dataMikuTheme).toBe(theme === 'default' ? undefined : theme);
+
+    const styles = findElements(document, 'style');
+    expect(styles).toHaveLength(1);
+    const css = textContent(styles[0]!);
+    expect(css).toContain('color-scheme: light dark');
+    expect(css).toContain('overflow-wrap: anywhere');
+    for (const name of overrides) {
+      expect(css.includes(`[data-miku-theme="${name}"]`)).toBe(name === theme);
+    }
+  });
+});
