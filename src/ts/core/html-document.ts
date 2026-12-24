@@ -3,7 +3,7 @@ import { toHtml } from 'hast-util-to-html';
 import type { Root, RootContent } from 'hast';
 import type { Heading } from './document-structure.js';
 import { isFormattingWhitespace, normalizeStructuralWhitespace } from './html-whitespace.js';
-import { themeCss, viewerScript } from '../generated/viewer-assets.js';
+import { themeCss, themeOverrides, viewerScript } from '../generated/viewer-assets.js';
 import type { ConvertOptions, ImageMode } from '../types.js';
 
 export function escapeHtml(value: string): string {
@@ -39,7 +39,8 @@ export function renderDocument(
   const articleHtml = tocAfterH1
     ? `${renderArticleFragment(article.children.slice(0, firstIndex + 1))}${toc}${renderArticleFragment(article.children.slice(firstIndex + 1))}`
     : renderArticleFragment(article.children);
-  const css = themeCss.trimEnd().replace(/<\/style/gi, '<\\/style');
+  const selectedCss = theme === 'default' ? themeCss : `${themeCss}\n\n${themeOverrides[theme]}`;
+  const css = selectedCss.trimEnd().replace(/<\/style/gi, '<\\/style');
   const script = `\n${viewerScript.trim()}\n`.replace(/<\/script/gi, '<\\/script');
   const scriptHash = createHash('sha256').update(script, 'utf8').digest('base64');
   const imagePolicy = imageMode === 'reference' ? "img-src data: file: 'self'" : 'img-src data:';

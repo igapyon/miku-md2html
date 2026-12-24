@@ -13,7 +13,7 @@ The input must be one regular `.md` or `.markdown` file encoded as UTF-8. A UTF-
 | `--lang <tag>` | Sets the HTML language. The accepted form is an ASCII language tag such as `ja`, `en`, or `zh-Hans`. |
 | `--asset-root <directory>` | Allows local image files under this root. Image paths still resolve from the Markdown file's directory. |
 | `--image-mode <mode>` | `reference` (default) points to original local raster files. `embed` embeds supported local raster files. SVG is always embedded. |
-| `--theme <name>` | Set the output theme to `default`, `ember`, or `harbor`. Defaults to `default`. |
+| `--theme <name>` | Set the output theme to `default`, `ember`, `harbor`, or `tint`. Defaults to `default`. |
 | `--toc-depth <n>` | Includes H1 through Hn in the table of contents (1–6, default 6). `--no-toc` takes precedence. |
 | `--preserve-front-matter` | Includes source YAML in a comment after `<title>`. The comment is visible in HTML source. `&`, `<`, and `>` are escaped as entities. |
 | `--no-toc` | Omits the table of contents. Heading IDs are still generated. |

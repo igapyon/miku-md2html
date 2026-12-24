@@ -69,8 +69,8 @@ function validateRequest(request: ConvertRequest, diagnostics: Diagnostic[]): In
     return undefined;
   }
   const theme = options.theme === undefined ? 'default' : options.theme;
-  if (theme !== 'default' && theme !== 'ember' && theme !== 'harbor') {
-    addDiagnostic(diagnostics, 'error', 'E_OPTIONS', 'theme must be default, ember, or harbor.');
+  if (theme !== 'default' && theme !== 'ember' && theme !== 'harbor' && theme !== 'tint') {
+    addDiagnostic(diagnostics, 'error', 'E_OPTIONS', 'theme must be default, ember, harbor, or tint.');
   }
   const imageMode: ImageMode = options.imageMode === undefined ? 'reference' : options.imageMode;
   if (imageMode !== 'reference' && imageMode !== 'embed') {
