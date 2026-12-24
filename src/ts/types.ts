@@ -65,6 +65,7 @@ export type ConvertOptions = {
   preserveFrontMatter?: boolean;
   maxOutputBytes?: number;
   imageMode?: ImageMode;
+  theme?: 'default' | 'ember' | 'harbor';
 };
 
 export type ConvertRequest = {

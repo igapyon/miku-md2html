@@ -4,7 +4,7 @@ import type { Root, RootContent } from 'hast';
 import type { Heading } from './document-structure.js';
 import { isFormattingWhitespace, normalizeStructuralWhitespace } from './html-whitespace.js';
 import { themeCss, viewerScript } from '../generated/viewer-assets.js';
-import type { ImageMode } from '../types.js';
+import type { ConvertOptions, ImageMode } from '../types.js';
 
 export function escapeHtml(value: string): string {
   return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
@@ -30,6 +30,7 @@ export function renderDocument(
   metadata: { title: string; lang: string; description?: string },
   toc: string,
   imageMode: ImageMode,
+  theme: NonNullable<ConvertOptions['theme']> = 'default',
   sourceFrontMatter?: string,
 ): string {
   const firstIndex = article.children.findIndex((node) => !isFormattingWhitespace(node));
@@ -47,6 +48,7 @@ export function renderDocument(
   // Protect the comment from nested openers and closing sequences.
   const frontMatterComment = sourceFrontMatter === undefined ? '' :
     `\n<!-- Markdown front matter (entities escaped)\n${sourceFrontMatter.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')}\n-->`;
-  const html = `<!doctype html>\n<html lang="${escapeHtml(metadata.lang)}">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta http-equiv="Content-Security-Policy" content="${escapeHtml(csp)}">${description}\n<title>${escapeHtml(metadata.title)}</title>${frontMatterComment}\n<style>\n${css}\n</style>\n</head>\n<body>\n<main>\n${toc && !tocAfterH1 ? `${toc}\n` : ''}<article>${articleHtml}</article>\n</main>\n<script>${script}</script>\n</body>\n</html>\n`;
+  const themeAttribute = theme === 'default' ? '' : ` data-miku-theme="${theme}"`;
+  const html = `<!doctype html>\n<html lang="${escapeHtml(metadata.lang)}"${themeAttribute}>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<meta http-equiv="Content-Security-Policy" content="${escapeHtml(csp)}">${description}\n<title>${escapeHtml(metadata.title)}</title>${frontMatterComment}\n<style>\n${css}\n</style>\n</head>\n<body>\n<main>\n${toc && !tocAfterH1 ? `${toc}\n` : ''}<article>${articleHtml}</article>\n</main>\n<script>${script}</script>\n</body>\n</html>\n`;
   return html;
 }

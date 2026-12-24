@@ -4,19 +4,6 @@
     ? { copy: 'コードをコピー', copied: 'コピーしました。', manual: 'コードを選択しました。手動でコピーしてください。' }
     : { copy: 'Copy code', copied: 'Copied.', manual: 'Code selected. Copy it manually.' };
 
-  const picker = document.createElement('label');
-  picker.className = 'miku-md2html-theme-picker';
-  picker.textContent = isJapanese ? 'テーマ' : 'Theme';
-  const select = document.createElement('select');
-  select.add(new Option('Default', 'default'));
-  select.add(new Option('Ember', 'ember'));
-  select.add(new Option('Harbor', 'harbor'));
-  select.addEventListener('change', () => {
-    document.documentElement.dataset.mikuTheme = select.value;
-  });
-  picker.append(select);
-  document.querySelector('main').prepend(picker);
-
   for (const pre of document.querySelectorAll('pre')) {
     const code = pre.querySelector(':scope > code');
     if (!code) continue;

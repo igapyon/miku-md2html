@@ -219,16 +219,3 @@ section[data-footnotes] {
   pre, table, blockquote { break-inside: avoid; }
   a { color: inherit; }
 }
-
-.miku-md2html-theme-picker {
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  gap: 0.5rem;
-  margin-block-end: 1rem;
-  color: var(--text);
-  font-size: 0.875rem;
-}
-.miku-md2html-theme-picker select { font: inherit; }
-.miku-md2html-theme-picker select:focus-visible { outline: 2px solid var(--focus); }
-

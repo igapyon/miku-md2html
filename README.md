@@ -5,7 +5,7 @@
 ## Use
 
 ```sh
-node miku-md2html-0.7.2.mjs ./guide.md --out ./out/guide.html
+node miku-md2html-0.7.3.mjs ./guide.md --out ./out/guide.html
 ```
 
 When a GitHub Release for the exact `v<package version>` tag is published, the [release workflow](.github/workflows/release-cli-runtime-bundles.yml) builds and attaches the versioned CLI, import runtime, and source archive. Until a release is published, install dependencies and run the source-tree CLI:
@@ -24,7 +24,7 @@ The CLI creates missing output directories. It refuses existing destinations unl
 Use `--asset-root` to allow images outside the Markdown file's directory. Relative image paths are still resolved from the Markdown file's directory:
 
 ```sh
-node miku-md2html-0.7.2.mjs ./docs/guide.md --out ./out/guide.html --asset-root ./
+node miku-md2html-0.7.3.mjs ./docs/guide.md --out ./out/guide.html --asset-root ./
 ```
 
 Image URLs in the HTML are relative to the output file and point to the original image files. Keep those files at the same relative paths when moving or sharing the HTML. The converter does not copy or rewrite image files.
@@ -34,14 +34,14 @@ Image URLs in the HTML are relative to the output file and point to the original
 Use `--report-json` for structured diagnostics. This example embeds supported local raster images and writes the HTML and JSON report to separate files.
 
 ```sh
-node miku-md2html-0.7.2.mjs ./guide.md --out ./out/guide.html --image-mode embed --report-json ./out/result.json
+node miku-md2html-0.7.3.mjs ./guide.md --out ./out/guide.html --image-mode embed --report-json ./out/result.json
 ```
 
 Check the process exit code and, when available, the report's `diagnostics` (schema version 2). An exit code of 0 can include warnings, such as a missing image. Exit codes 1, 2, and 3 indicate conversion or file failures, usage errors, and unexpected internal errors respectively. If the report fails to save after the HTML is written, the CLI exits with code 1 and the HTML remains. Successful conversion prints a one-line summary to stdout, and diagnostics go to stderr. See [CLI reference](docs/cli.md) for the full contract.
 
 ## Choose a theme
 
-Open the generated HTML in a browser with JavaScript enabled. Use the Theme (テーマ) menu at the top of the document to switch between Default, Ember, and Harbor. Default is selected when the page opens. Harbor uses a white background even when the system is set to dark mode.
+Choose the output theme with `--theme default`, `--theme ember`, or `--theme harbor`. The default is `default`. The chosen theme is applied when the HTML opens, including with JavaScript disabled. Harbor uses a white background even when the system is set to dark mode.
 
 ## Supported Markdown
 
