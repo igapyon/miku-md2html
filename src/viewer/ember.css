@@ -1,0 +1,66 @@
+@media screen {
+  :root[data-miku-theme="ember"] {
+    color-scheme: light;
+    --page: #faf9f5;
+    --text: #141413;
+    --muted: #595951;
+    --surface: #f0efe9;
+    --surface-high: #e8e6dc;
+    --outline: #cbc9bf;
+    --outline-strong: #77766d;
+    --primary: #a84b31;
+    --on-primary: #ffffff;
+    --primary-container: #f4ded5;
+    --on-primary-container: #512a20;
+    --focus: #85402c;
+    --syntax-keyword: #a84b31;
+    --syntax-string: #526b3c;
+    --syntax-number: #805827;
+    --syntax-name: #426c98;
+    --syntax-comment: #5f5f57;
+    --syntax-addition: #526b3c;
+    --syntax-addition-bg: #e9eee3;
+    --syntax-deletion: #a13f38;
+    --syntax-deletion-bg: #f4e5e0;
+    --ember-link: #426c98;
+  }
+  [data-miku-theme="ember"] h1 {
+    border-block-end: 3px solid #d97757;
+    padding-block-end: 0.45em;
+  }
+  [data-miku-theme="ember"] a,
+  [data-miku-theme="ember"] .miku-md2html-toc summary,
+  [data-miku-theme="ember"] :not(pre) > code { color: var(--ember-link); }
+  [data-miku-theme="ember"] .miku-md2html-toc { border-inline-start: 4px solid #6a9bcc; }
+  [data-miku-theme="ember"] blockquote { border-inline-start-color: #d97757; }
+}
+@media screen and (prefers-color-scheme: dark) {
+  :root[data-miku-theme="ember"] {
+    color-scheme: dark;
+    --page: #141413;
+    --text: #faf9f5;
+    --muted: #c3c1b8;
+    --surface: #242420;
+    --surface-high: #30302b;
+    --outline: #53534a;
+    --outline-strong: #aaa89c;
+    --primary: #e79a80;
+    --on-primary: #351c13;
+    --primary-container: #543328;
+    --on-primary-container: #f6e1d9;
+    --focus: #e79a80;
+    --syntax-keyword: #e79a80;
+    --syntax-string: #adbf95;
+    --syntax-number: #e2bc8c;
+    --syntax-name: #9ac1e6;
+    --syntax-comment: #b7b5aa;
+    --syntax-addition: #adbf95;
+    --syntax-addition-bg: #273426;
+    --syntax-deletion: #ecaaa3;
+    --syntax-deletion-bg: #452a27;
+    --ember-link: #9ac1e6;
+  }
+}
+@media print {
+  .miku-md2html-theme-picker { display: none; }
+}
